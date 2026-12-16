@@ -1,0 +1,85 @@
+name: Generate telemetry card
+
+on:
+  schedule:
+    - cron: "17 6 * * *"   # ~06:17 UTC daily
+  workflow_dispatch:
+  push:
+    paths:
+      - scripts/make_telemetry.py
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - name: Clone Github-Studio
+        run: |
+          git clone --depth 1 https://github.com/SylvenOS/Github-Studio.git /tmp/gstudio
+          cd /tmp/gstudio
+          pnpm install --no-frozen-lockfile --prefer-offline
+
+      - name: Configure token
+        env:
+          CARD_TOKEN: ${{ secrets.CARD_TOKEN }}
+        run: |
+          if [ -z "$CARD_TOKEN" ]; then
+            echo "::error::secrets.CARD_TOKEN is empty"
+            exit 1
+          fi
+          echo "GITHUB_TOKEN=$CARD_TOKEN" > /tmp/gstudio/.dev.vars
+          chmod 600 /tmp/gstudio/.dev.vars
+
+      - name: Start local server
+        run: |
+          cd /tmp/gstudio
+          nohup pnpm exec wrangler dev --port 8799 --local > /tmp/gstudio.log 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -sf http://127.0.0.1:8799/api/health > /dev/null; then
+              echo "server ready"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "server did not start"
+          tail -30 /tmp/gstudio.log
+          exit 1
+
+      - name: Render telemetry
+        env:
+          GH_TOKEN: ${{ secrets.CARD_TOKEN }}
+        run: |
+          python3 scripts/make_telemetry.py telemetry.svg
+          test -s telemetry.svg
+          grep -q "<svg" telemetry.svg
+
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add telemetry.svg
+          git diff --cached --quiet || git commit -m "chore: refresh telemetry card [skip ci]"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin main --autostash || true
+            if git push; then
+              echo "pushed on attempt $i"
+              exit 0
+            fi
+            echo "push attempt $i failed, retrying in 10s"
+            sleep 10
+          done
+          echo "::warning::could not push after 5 attempts"
+          exit 0

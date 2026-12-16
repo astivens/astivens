@@ -4,6 +4,8 @@
   <img alt="Terminal con los datos del perfil de Anuar Sierra: rol, foco, stack y actividad en GitHub" src="readmefetch.svg" width="100%">
 </picture>
 
+<img src="typing.svg" alt="Prompt animado: whoami y cat /etc/focus" width="100%">
+
 ```text
 ASTIVENS(7)                  Systems Engineering Manual                 ASTIVENS(7)
 
@@ -35,6 +37,16 @@ ACTIVITY
        MERGE     90% de PRs de terceros aceptados
 ```
 
+```
+┌─[ ~/system-telemetry ]───────────────────────────────────────────────────┐
+```
+
+<img src="telemetry.svg" alt="Monitor de sistema con commits, PRs, repos y reparto de lenguajes" width="100%">
+
+```
+└──────────────────────────────────────────────────────────────────────────┘
+```
+
 $ ls -la ~/selected-work
 
 **[GitTeamII](https://github.com/astivens/GitTeamII)** `Rust · Tauri · React · TypeScript`
@@ -64,6 +76,20 @@ Cuatro talleres de BDD listos en Docker: Trino federado, particionamiento, index
 $ cat ~/.contribuciones
 
 También trabajo con código de terceros: [KomCB/NoName](https://github.com/KomCB/NoName), [KomCB/HackatonMacondoLab](https://github.com/KomCB/HackatonMacondoLab), [Dalan3010/ParcialP3](https://github.com/Dalan3010/ParcialP3), [AmbUxx/ideal-octo-meme](https://github.com/AmbUxx/ideal-octo-meme).
+
+```
+┌─[ ~/contributions ]──────────────────────────────────────────────────────┐
+```
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="dist/output-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="dist/output-light.svg">
+  <img alt="Serpiente que recorre tus contribuciones de GitHub" src="dist/output-dark.svg" width="100%">
+</picture>
+
+```
+└──────────────────────────────────────────────────────────────────────────┘
+```
 
 $ echo $CONTACT
 
