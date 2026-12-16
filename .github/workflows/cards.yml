@@ -34,17 +34,19 @@ jobs:
 
       - name: Configure token
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CARD_TOKEN: ${{ secrets.CARD_TOKEN }}
         run: |
-          # The server needs a token to use GraphQL: real totals and no rate limit.
-          # Without it the impact card renders with empty values and zeros.
-          if [ -z "$GH_TOKEN" ]; then
-            echo "::error::secrets.GITHUB_TOKEN is empty"
+          # The server needs a personal token to use GraphQL: real totals, the
+          # external-contributions list and no rate limit. The runner's own
+          # GITHUB_TOKEN cannot read other users, so it returns
+          # "GitHub user or repository not found".
+          if [ -z "$CARD_TOKEN" ]; then
+            echo "::error::secrets.CARD_TOKEN is empty"
             exit 1
           fi
-          echo "GITHUB_TOKEN=$GH_TOKEN" > /tmp/gstudio/.dev.vars
+          echo "GITHUB_TOKEN=$CARD_TOKEN" > /tmp/gstudio/.dev.vars
           chmod 600 /tmp/gstudio/.dev.vars
-          echo "token configured (${#GH_TOKEN} chars)"
+          echo "token configured (${#CARD_TOKEN} chars)"
 
       - name: Start local server
         run: |
