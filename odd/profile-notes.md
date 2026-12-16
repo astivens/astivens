@@ -42,6 +42,13 @@ Simulador-de-creaci-n-de-galaxias (C++/OpenGL/ComputeShaders)
 - Los valores de `readmefetch init` son SUPUESTOS (Go, neovim, Host: Earth).
   Siempre reescribir la config con datos reales.
 
+## Selected work — TABLA (no cards)
+- Tabla Markdown: Proyecto | Qué hace | Stack. 6 proyectos, una linea cada uno.
+- Se descarto la card 'top-repos' de Github-Studio: corta las descripciones y
+  limita a 6 repos, pierde informacion frente al Markdown.
+- El skyline 3D se elimino: no comunicaba nada sobre el trabajo. El punch card
+  si (ritmo horario real).
+
 ## Profile cards (Github-Studio) — IMPLEMENTADO
 - Fuente: SylvenOS/Github-Studio (MIT), clonado y corrido en CI con wrangler dev.
   El repo tiene 36 cards y 9 estilos de perfil (terminal/ide/editorial/dashboard/
@@ -58,6 +65,17 @@ Simulador-de-creaci-n-de-galaxias (C++/OpenGL/ComputeShaders)
   sin datos). Usar las cards individuales /api/<card>.
 - El parametro `theme` acepta `auto`; con `theme=dark` y `theme=light` genera el MISMO
   archivo (no hay dark/light por param). `auto` es la unica forma de adaptar.
+- NO overridear `bg` con theme=auto: el override pisa el :root base Y el dark,
+  dejando la card siempre oscura. Sin override, auto da blanco (claro) + #0d1117 (dark).
+- El server necesita GITHUB_TOKEN en `.dev.vars` (NO en env vars: wrangler dev
+  --local no las hereda del shell, hay que escribir .dev.vars). Sin token cae a REST,
+  que da numeros incompletos (contributions 221 vs 558 con GraphQL) y puede
+  quedar en rate limit (60/hora).
+- CACHE: el cache persistente esta en `.wrangler/state/v3/cache/` (Workers Cache),
+  NO en `.wrangler/state/v3/kv/`. Borrar solo el KV no limpia el dato viejo.
+  Para refrescar datos: rm -rf .wrangler/state/v3/cache .wrangler/state/v3/kv y
+  reiniciar el server.
+- card_style=elevated da sombra y profundidad a la card.
 
 ## Widgets y badges (historico)
 - Stats card: https://github-readme-stats-extended.vercel.app/api?username=astivens
