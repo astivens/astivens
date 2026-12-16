@@ -90,4 +90,4 @@ Python · Docker · SciPy
 ## Contacto
 
 - GitHub — [@astivens](https://github.com/astivens)
-- Correo — [astivens@pm.me](mailto:astivens@pm.me)
+- Correo — [anuar.sierra.dev@gmail.com](mailto:anuar.sierra.dev@gmail.com)
