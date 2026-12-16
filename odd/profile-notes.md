@@ -66,6 +66,19 @@ Simulador-de-creaci-n-de-galaxias (C++/OpenGL/ComputeShaders)
 - El skyline 3D se elimino: no comunicaba nada sobre el trabajo. El punch card
   si (ritmo horario real).
 
+## STATS: INCLUYEN PUBLICOS Y PRIVADOS
+- Github-Studio tiene privacy:PUBLIC hardcodeado en REPO_ARGS. No hay parametro
+  para incluir privados. count_private esta en la lista IGNORED.
+- Solucion: el script make_telemetry.py consulta la GraphQL API directamente con
+  el PAT (scope repo), que SI ve los repos privados.
+- El PAT se pasa como secret CARD_TOKEN (el token del runner NO alcanza).
+- Datos actuales: 31 repos = 10 publicos + 21 privados, 509 commits, 50 PRs,
+  44 mergeados, 6 repos de terceros.
+- La card muestra el desglose publico/privado con dos barras de progreso.
+- El SNAKE no puede incluir privados: usa el contribution calendar de GitHub,
+  que es publico por definicion.
+- El readmefetch tampoco: su API consulta repos publicos.
+
 ## TELEMETRY SVG (estilo btop) — propio, autohospedado
 - scripts/make_telemetry.py genera telemetry.svg (880x336) con:
   borde doble, title bar con traffic lights, 4 tiles de metricas (COMMITS, PRS,
