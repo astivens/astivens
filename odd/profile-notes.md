@@ -76,6 +76,20 @@ Simulador-de-creaci-n-de-galaxias (C++/OpenGL/ComputeShaders)
   Es la unica card que muestra colaboracion con otros, no solo proyectos propios.
 - El terminal readmefetch NO es redundante: el sidebar no muestra rol, foco ni stack.
 
+## TOKEN PARA LAS CARDS — critico
+- Las cards necesitan un PAT personal (secret CARD_TOKEN) para usar GraphQL.
+- El token automatico del runner (secrets.GITHUB_TOKEN) NO alcanza: solo puede
+  leer el repo donde corre, y devuelve "GitHub user or repository not found".
+- Sin token, la card impact renderiza con CEROS y vacios, y dice
+  "Top external projects need a GitHub token on the server". Se ve rota.
+- Con token: 90% PR merge rate, 2 merged PRs, 6 repos contribuidos,
+  Dalan3010/ParcialP3 con 7 commits.
+- El secret se creo con:
+  gh secret set CARD_TOKEN --repo astivens/astivens --body "$(gh auth token)"
+- SIN token, languages estima el reparto por lenguaje principal del repo.
+  CON token, calcula por BYTES reales: por eso aparece Dart 34.8% primero
+  (TempoSageMovil domina). Es dato real, se puede excluir con el param `hide`.
+
 ## Layout de las cards — tamaño visual
 - Una card se ve PEQUEÑA si su SVG tiene mucho espacio en blanco horizontal.
   GitHub la escala al 100% de la celda, pero el contenido no crece con el canvas.
