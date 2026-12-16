@@ -66,6 +66,33 @@ Simulador-de-creaci-n-de-galaxias (C++/OpenGL/ComputeShaders)
 - El skyline 3D se elimino: no comunicaba nada sobre el trabajo. El punch card
   si (ritmo horario real).
 
+## TELEMETRY SVG (estilo btop) — propio, autohospedado
+- scripts/make_telemetry.py genera telemetry.svg (880x336) con:
+  borde doble, title bar con traffic lights, 4 tiles de metricas (COMMITS, PRS,
+  REPOS, EXTERNAL) y barras de progreso con caracteres █░ por lenguaje.
+- Paleta: exactamente la de readmefetch.svg (GitHub Dark): bg #0d1117, panel
+  #161b22, fg #f0f6fc, muted #8b949e, accents #58a6ff/#3fb950/#d29922.
+- Light/dark: CSS vars + @media (prefers-color-scheme:light). rsvg-convert NO
+  soporta media queries (siempre muestra dark), pero GitHub los renderiza en el
+  navegador y si funciona.
+- GOTCHA: el caracter █ ocupa ~8.4px a font-size 12. Calcular la barra como
+  pct/100*px da barras 3x mas largas que el canvas. Usar chars = px / 8.4.
+- Los porcentajes de lenguaje vienen de Github-Studio (bytes de codigo real).
+  NO usar diskUsage de la API: da JavaScript 71% por node_modules.
+- Workflow: .github/workflows/telemetry.yml, corre a las 06:17 UTC.
+
+## PROMPT ANIMADO (typing.svg)
+- Generado con la card `typing` de Github-Studio: /api/typing?animation=true
+  (el param `animation` no aparece en la lista de params pero los variants lo usan).
+- 870x44, verde #A6E3A1, modo cycle, align left. Autohospedado.
+
+## SNAKE (Platane/snk v3)
+- .github/workflows/snake.yml -> dist/output.svg, output-dark.svg, output-light.svg
+- GOTCHA: snk escribe los SVG sin permiso de escritura. git pull falla con
+  "unable to unlink 'dist/output-dark.svg': Permission denied". Solucion:
+  chmod -R u+w dist/ antes del pull y antes del commit.
+- El README los referencia con <picture> para light/dark.
+
 ## FORMATO FINAL — UNIX man-page (decisión del usuario)
 - Se eliminaron TODAS las cards rectangulares. El README es:
   1. readmefetch.svg (terminal animado, ancho completo)
