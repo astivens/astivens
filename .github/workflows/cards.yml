@@ -75,13 +75,14 @@ jobs:
           # GitHub's image proxy (camo) caches by URL and a ?v= query is dropped on
           # the redirect to raw.githubusercontent.com. Versioning the FILENAME is the
           # only reliable way to force a fresh image for every visitor.
+          # The pattern matches any existing version so repeated runs stay idempotent.
           V=$(( $(grep -oE 'cards/[a-z]+-v[0-9]+\.svg' README.md | head -1 | grep -oE '[0-9]+' || echo 0) + 1 ))
           echo "new version: $V"
           rm -f assets/cards/*-v*.svg
           for name in profile langs punchcard; do
             mv "assets/cards/$name.svg" "assets/cards/$name-v$V.svg"
           done
-          sed -i -E "s#assets/cards/(profile|langs|punchcard)(\.svg\?v=[0-9]+)?#assets/cards/\1-v$V.svg#g" README.md
+          sed -i -E "s#assets/cards/(profile|langs|punchcard)[^\"']*\.svg#assets/cards/\1-v$V.svg#g" README.md
           grep -oE 'assets/cards/[a-z]+-v[0-9]+\.svg' README.md
 
       - name: Commit
