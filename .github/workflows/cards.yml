@@ -60,7 +60,7 @@ jobs:
           TMP="assets/cards"
           mkdir -p "$TMP"
           rm -f "$TMP"/*.svg
-          curl -sf "$BASE/languages?username=astivens&theme=auto&layout=donut&langs_count=6&other=true&legend=true&percentages=true" -o "$TMP/langs.svg"
+          curl -sf "$BASE/languages?username=astivens&theme=auto&layout=chips&langs_count=6&other=true&legend=false&percentages=true" -o "$TMP/langs.svg"
           curl -sf "$BASE/impact?username=astivens&theme=auto" -o "$TMP/impact.svg"
           for f in "$TMP"/*.svg; do
             if [ ! -s "$f" ] || ! grep -q "<svg" "$f"; then
