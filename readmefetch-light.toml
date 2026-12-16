@@ -25,8 +25,8 @@ info = [
   ":package: Infra: Terraform · Ansible · GitHub Actions · CMake",
   "",
   ":mark-github: GitHub: {repos} repos · {stars} stars · {prs} PRs",
+  ":git-pull-request: {commits} commits · {contributions} contributions",
   "{graph}",
-  "{langbar}",
 ]
 
 # How the output appears when someone opens your profile (only the first time through).
