@@ -16,7 +16,7 @@ uptime_since = 2024-12-20          # {uptime} counts from here
 # Lines can use icons (":python: Lang: Python", see `readmefetch icons`) and, with `github`
 # set, live numbers and graphs: {stars} {prs} {top_language} {graph} {heatmap} {langbar}
 info = [
-  ":briefcase: Role: Systems engineer",
+  ":briefcase: Role: Systems Engineer",
   ":plug: Focus: Automatización de infraestructura e integración de sistemas",
   ":globe: Redes: OpenFlow · Open vSwitch · Mininet · TCP/IP",
   ":database: Datos: Trino · PostgreSQL · MySQL · MongoDB",
