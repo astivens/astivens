@@ -21,8 +21,8 @@
 
 <table>
   <tr>
-    <td width="50%"><img src="assets/cards/langs-v16.svg" alt="Lenguajes más usados: JavaScript, Python, Rust, C++ y otros" width="100%"></td>
-    <td width="50%"><img src="assets/cards/impact-v16.svg" alt="Impacto en open source: PR merge rate, revisiones y contribuciones a repositorios de terceros" width="100%"></td>
+    <td width="50%"><img src="assets/cards/langs-v17.svg" alt="Lenguajes más usados: JavaScript, Python, Rust, C++ y otros" width="100%"></td>
+    <td width="50%"><img src="assets/cards/impact-v17.svg" alt="Impacto en open source: PR merge rate, revisiones y contribuciones a repositorios de terceros" width="100%"></td>
   </tr>
 </table>
 
