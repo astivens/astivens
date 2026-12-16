@@ -59,9 +59,9 @@ jobs:
           BASE="http://127.0.0.1:8799/api"
           TMP="assets/cards"
           mkdir -p "$TMP"
-          curl -sf "$BASE/profile-card?username=astivens&theme=auto&card_style=elevated&avatar=true&shape=rounded&bio_lines=3&languages=true&details=false&links=false&chips=false&grade=false&stats=contributions,commits,prs,repos,followers&layout=wide" -o "$TMP/profile.svg"
+          rm -f "$TMP"/*.svg
           curl -sf "$BASE/languages?username=astivens&theme=auto&layout=donut&langs_count=6&other=true&legend=true&percentages=true" -o "$TMP/langs.svg"
-          curl -sf "$BASE/punchcard?username=astivens&theme=auto&shape=heat&week_start=mon&hours=12h&highlight=true&legend=true" -o "$TMP/punchcard.svg"
+          curl -sf "$BASE/impact?username=astivens&theme=auto" -o "$TMP/impact.svg"
           for f in "$TMP"/*.svg; do
             if [ ! -s "$f" ] || ! grep -q "<svg" "$f"; then
               echo "::error::bad render: $f"
@@ -79,10 +79,12 @@ jobs:
           V=$(( $(grep -oE 'cards/[a-z]+-v[0-9]+\.svg' README.md | head -1 | grep -oE '[0-9]+' || echo 0) + 1 ))
           echo "new version: $V"
           rm -f assets/cards/*-v*.svg
-          for name in profile langs punchcard; do
+          for name in langs impact; do
             mv "assets/cards/$name.svg" "assets/cards/$name-v$V.svg"
           done
-          sed -i -E "s#assets/cards/(profile|langs|punchcard)[^\"']*\.svg#assets/cards/\1-v$V.svg#g" README.md
+          # Drop references to cards that no longer exist
+          sed -i -E "s#assets/cards/(profile|punchcard)[^\"']*\.svg##g" README.md
+          sed -i -E "s#assets/cards/(langs|impact)[^\"']*\.svg#assets/cards/\1-v$V.svg#g" README.md
           grep -oE 'assets/cards/[a-z]+-v[0-9]+\.svg' README.md
 
       - name: Commit

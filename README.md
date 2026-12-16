@@ -19,12 +19,10 @@
 
 ---
 
-<img src="assets/cards/profile-v13.svg" alt="Perfil de Anuar Sierra: nombre, bio, contributions, commits, pull requests, repos y lenguajes más usados" width="100%">
-
 <table>
   <tr>
-    <td width="50%"><img src="assets/cards/langs-v13.svg" alt="Lenguajes más usados: JavaScript, Python, Rust, C++ y otros" width="100%"></td>
-    <td width="50%"><img src="assets/cards/punchcard-v13.svg" alt="Ritmo de trabajo: commits por hora y día de la semana" width="100%"></td>
+    <td width="50%"><img src="assets/cards/langs-v14.svg" alt="Lenguajes más usados: JavaScript, Python, Rust, C++ y otros" width="100%"></td>
+    <td width="50%"><img src="assets/cards/impact-v14.svg" alt="Impacto en open source: PR merge rate, revisiones y contribuciones a repositorios de terceros" width="100%"></td>
   </tr>
 </table>
 
