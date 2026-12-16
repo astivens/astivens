@@ -66,6 +66,25 @@ Simulador-de-creaci-n-de-galaxias (C++/OpenGL/ComputeShaders)
 - El skyline 3D se elimino: no comunicaba nada sobre el trabajo. El punch card
   si (ritmo horario real).
 
+## FORMATO FINAL — UNIX man-page (decisión del usuario)
+- Se eliminaron TODAS las cards rectangulares. El README es:
+  1. readmefetch.svg (terminal animado, ancho completo)
+  2. bloque ```text con ASTIVENS(7) / NAME / DESCRIPTION / FOCUS / ENVIRONMENT / ACTIVITY
+  3. $ ls -la ~/selected-work con cada proyecto como **[nombre](url)** + stack inline
+  4. $ cat ~/.contribuciones con los repos de terceros
+  5. $ echo $CONTACT
+- Motivo: las cards al 50% encogian la tipografia, rompian la verticalidad del
+  terminal y parecian un dashboard web generico.
+- Los bloques ```text NO permiten links clicables: por eso selected-work va
+  FUERA del bloque, como texto normal con links en Markdown.
+- Placeholders validos de readmefetch (verificados en el codigo): repos, stars,
+  prs, commits, contributions, forks, followers, issues, reviews, streak,
+  longest_streak, top_language, graph, heatmap, langbar, languages, uptime, user,
+  host, cwd. NO existen: merged_prs, contributed_repos.
+- Se elimino el workflow cards.yml y la carpeta assets/cards.
+- La card de Impact aportaba datos unicos (90% PR merge rate, 6 repos ajenos).
+  Esos datos se movieron al bloque ACTIVITY y a la seccion $ cat ~/.contribuciones.
+
 ## Cards que SÍ van y cards que NO (decisión del usuario)
 - profile-card: ELIMINADA. Redundante con el sidebar de GitHub (nombre, bio,
   repos, followers) y su barra de languages duplicaba el donut.
