@@ -1,0 +1,95 @@
+# readmefetch: your GitHub profile as an animated terminal.
+# Preview with `readmefetch print`, render with `readmefetch render`, or edit it in a browser
+# with `readmefetch web`. Every setting: https://github.com/aurelioochoa/readmefetch#configuration
+
+user = "astivens"
+host = "systems"
+cwd = "~"                       # the directory in the prompt and title bar
+command = "readmefetch"         # what gets typed at the prompt
+theme = "github-dark"           # see `readmefetch themes`
+logos = ["linux", "rust", "drone"]  # cycled in order; see `readmefetch logos`
+seconds_per_logo = 5
+output = "readmefetch.svg"
+github = "astivens"
+uptime_since = 2024-12-20          # {uptime} counts from here
+
+# Lines can use icons (":python: Lang: Python", see `readmefetch icons`) and, with `github`
+# set, live numbers and graphs: {stars} {prs} {top_language} {graph} {heatmap} {langbar}
+info = [
+  ":briefcase: Role: Systems engineer",
+  ":plug: Focus: Automatización de infraestructura e integración de sistemas",
+  ":globe: Redes: OpenFlow · Open vSwitch · Mininet · TCP/IP",
+  ":database: Datos: Trino · PostgreSQL · MySQL · MongoDB",
+  "",
+  ":gear: Stack: Rust · C++ · TypeScript · Python · Linux · Docker",
+  ":package: Infra: Terraform · Ansible · GitHub Actions · CMake",
+  "",
+  ":mark-github: GitHub: {repos} repos · {stars} stars · {prs} PRs",
+  "{graph}",
+  "{langbar}",
+]
+
+# How the output appears when someone opens your profile (only the first time through).
+[intro]
+scope = "info"                  # none, info (the text on the right) or all (the logo too)
+direction = "left-to-right"     # right-to-left, top-to-bottom, bottom-to-top
+variance = 0.5                  # 0: every line at the same speed; 0.9: very uneven
+seed = 1                        # change it for a different mix of speeds
+# speed = 50                    # characters per second (default 50 across, 24 down)
+# stagger = 0.08                # seconds between one line starting and the next
+
+[cursor]
+style = "block"                 # block, bar or underline
+blink = true
+
+[prompt]
+format = "{user}@{host}:{cwd}$ "
+user_color = "green"
+cwd_color = "blue"
+
+[window]
+style = "macos"
+title = "{user}@{host}"
+buttons = true
+
+# [colors]                      # override any theme colour
+# accent = "#00d4ff"
+
+# Change how a built-in logo moves:
+# [logo.linux]
+# enter = "fade"                # print (line by line), fly (in from the top) or fade
+# hover = true                  # gentle bobbing
+# animate = false               # no blinking, spinning or flickering
+
+# A logo of your own, in fastfetch's syntax ($1..$9 pick from `colors`).
+# Use ''' literal strings so backslashes stay backslashes.
+# [logo.mine]
+# colors = ["bright-cyan", "white"]
+# art = '''
+# $1  /\
+# $1 /  \  $2hello
+# $1/____\
+# '''
+# credit = "art by ..."         # shown by `readmefetch logos` and kept in the SVG
+
+# Badges for your links: `readmefetch badges` writes them and prints the README lines.
+# Styles: flat, flat-square, plastic, for-the-badge, pill, terminal.
+# Icons: globe, mail, link, code, terminal, game, cards, tree, briefcase, heart, star,
+# home, rocket, book, or the d attribute of a 24x24 SVG path.
+[badges]
+style = "for-the-badge"
+dir = "assets/badges"
+
+[[badge]]
+label = "GitHub"
+message = "@astivens"
+link = "https://github.com/astivens"
+color = "accent"
+icon = "mark-github"
+
+[[badge]]
+label = "Email"
+message = "anuar.sierra.dev@gmail.com"
+link = "mailto:anuar.sierra.dev@gmail.com"
+color = "red"
+icon = "mail"

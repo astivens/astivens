@@ -1,4 +1,10 @@
-# Anuar Sierra
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="readmefetch.svg">
+  <source media="(prefers-color-scheme: light)" srcset="readmefetch-light.svg">
+  <img alt="Terminal con los datos del perfil de Anuar Sierra: rol, foco, stack y actividad en GitHub" src="readmefetch.svg" width="100%">
+</picture>
+
+<br>
 
 Systems engineer. Trabajo en la capa donde se conectan las piezas: redes, automatización de infraestructura y sistemas heterogéneos que hay que hacer que hablen bien entre sí.
 
@@ -82,4 +88,7 @@ GitHub Actions · CMake · OpenGL · Railway
 
 ## Contact
 
-GitHub — [@astivens](https://github.com/astivens) · Correo — [anuar.sierra.dev@gmail.com](mailto:anuar.sierra.dev@gmail.com)
+<p align="left">
+  <a href="https://github.com/astivens"><img src="assets/badges/github.svg" alt="GitHub @astivens" height="28"></a>
+  <a href="mailto:anuar.sierra.dev@gmail.com"><img src="assets/badges/email.svg" alt="Email anuar.sierra.dev@gmail.com" height="28"></a>
+</p>
