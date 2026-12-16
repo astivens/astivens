@@ -8,7 +8,7 @@ En paralelo estudio redes, bases de datos y las herramientas que hacen que un eq
 
 ## Sobre mí
 
-Me interesan los proyectos donde el problema real no es la technology sino el modelo: entender el dominio,地发现 las invariantes, y recién ahí escribir la aplicación. Por eso trabajo con monolitos modulares y arquitectura hexagonal antes que con capas de abstracción prematuras.
+Me interesan los proyectos donde el problema real no es la tecnología sino el modelo: entender el dominio, descubrir las invariantes, y recién ahí escribir la aplicación. Por eso trabajo con monolitos modulares y arquitectura hexagonal antes que con capas de abstracción prematuras.
 
 También me importa la experiencia de quien usa la herramienta. Un sistema correcto que nadie entiende no sirve de nada.
 
@@ -24,50 +24,65 @@ Tauri + Rust · React · TypeScript · CI con GitHub Actions
 
 → [astivens/GitTeamII](https://github.com/astivens/GitTeamII)
 
-### LIMS QC Lab — sistema de gestión de laboratorio
+### TempoSage — productividad con IA en móvil
 
-Cubre el flujo completo de un laboratorio de control de calidad: solicitud de análisis, muestreo, recepción, análisis con hojas de trabajo, resultados e informes. Un módulo de master data define qué se puede analizar y bajo qué reglas.
+Aplicación móvil para organizar el tiempo: seguimiento de hábitos, recomendaciones de bloques de tiempo productivos, calendario y modo oscuro. Cada cambio pasa por análisis de calidad de código y cobertura de pruebas automatizadas.
 
-Monolito modular con arquitectura hexagonal (ports & adapters). Python · FastAPI · SQLAlchemy · PostgreSQL · Pydantic
+Dart · Flutter · SonarQube · CI/CD
 
-→ [astivens/Royero-Labs](https://github.com/astivens/Royero-Labs)
+→ [astivens/TempoSageMovil](https://github.com/astivens/TempoSageMovil)
 
-### Motolibro — gestión de taller mecánico
+### Talleres de Bases de Datos Avanzadas
 
-Ciclo de vida de una orden de trabajo: recepción, diagnóstico, autorización, reparación y entrega. Registro de clientes y motos, evidencia fotográfica y de firma, y documentos en PDF.
+Cuatro talleres prácticos listos para ejecutar con Docker, cada uno con su `docker-compose` y scripts SQL. Bases de datos federadas con Trino, particionamiento, indexación sobre un millón de registros y replicación master-slave con GTID. Los errores de los enunciados originales fueron corregidos.
 
-Monorepo pnpm · NestJS · Prisma · PostgreSQL · React + Vite + shadcn/ui
+Trino · PostgreSQL · MySQL · SQL Server · Docker
 
-→ [astivens/Taller_Edgardo](https://github.com/astivens/Taller_Edgardo)
+→ [astivens/TLLBDA](https://github.com/astivens/TLLBDA)
 
-### Análisis NBA — estadísticas y predicción
+### SmartComedor — gestión de servicio de comedor universitario
 
-Aplicación web interactiva para analizar y comparar equipos. El modelo de predicción combina los 4 Factores de Oliver (60%) con un sistema Elo ajustado por margen de victoria y ventaja de casa (40%).
+Registro de estudiantes, gestión de pagos, supervisión de almuerzos y administración del servicio. Frontend y backend separados, autenticación con tokens de acceso y refresco, y perfiles de despliegue diferenciados para desarrollo y producción.
 
-Python · Streamlit · Plotly · SQLite · Docker
+React + TypeScript · Node.js · Express · PostgreSQL · JWT · Docker
 
-→ [astivens/AnalisisNBA](https://github.com/astivens/AnalisisNBA)
+→ [astivens/SmartDinningRoom](https://github.com/astivens/SmartDinningRoom)
+
+### Bases de datos federadas con Trino
+
+Ejercicio de arquitectura federada: tres motores de base de datos distintos con un único punto de consulta, para responder analítica sobre sistemas que no se comunican entre sí.
+
+Trino · PostgreSQL · MySQL · MongoDB · Docker Compose
+
+→ [astivens/MiniClassBDF](https://github.com/astivens/MiniClassBDF)
+
+### Red Neuronal RBF
+
+Implementación de una red de funciones de base radial para clasificación: carga de datos, cálculo de estadísticas, entrenamiento iterativo y generación de métricas y gráficas, con ejecución reproducible en Docker.
+
+Python · Docker · SciPy
+
+→ [astivens/RedRBF](https://github.com/astivens/RedRBF)
 
 ---
 
 ## Herramientas
 
-**Lenguajes** — Rust, TypeScript, Python, SQL, JavaScript
+**Lenguajes** — Rust, TypeScript, Python, Dart, SQL
 
-**Backend** — FastAPI, NestJS, Node.js, Tauri
+**Backend** — FastAPI, NestJS, Node.js, Express, Tauri
 
-**Datos** — PostgreSQL, SQLite, SQLAlchemy, Prisma, Redis
+**Datos** — PostgreSQL, MySQL, SQL Server, MongoDB, SQLite, Trino, Redis
 
-**Frontend** — React, Vite, shadcn/ui, Streamlit
+**Frontend** — React, Vite, Material UI, shadcn/ui, Flutter
 
-**Infraestructura** — Docker, Docker Compose, GitHub Actions, Railway
+**Infraestructura** — Docker, Docker Compose, GitHub Actions, SonarQube, Railway
 
 ---
 
 ## En progreso
 
 - Redes y administración de equipos — Packet Tracer, subnetting, RBF
-- Bases de datos federadas — Trino, MinIO, diseño de queries analíticos
 - Cualquier proyecto que encuentre un problema real que valga la pena resolver
 
 ---
