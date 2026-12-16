@@ -19,12 +19,12 @@
 
 ---
 
-<img src="assets/cards/profile.svg" alt="Perfil de Anuar Sierra: nombre, bio, contributions, commits, pull requests, repos y lenguajes más usados" width="100%">
+<img src="assets/cards/profile.svg?v=2" alt="Perfil de Anuar Sierra: nombre, bio, contributions, commits, pull requests, repos y lenguajes más usados" width="100%">
 
 <table>
   <tr>
-    <td width="50%"><img src="assets/cards/langs.svg" alt="Lenguajes más usados: JavaScript, Python, Rust, C++ y otros" width="100%"></td>
-    <td width="50%"><img src="assets/cards/punchcard.svg" alt="Ritmo de trabajo: commits por hora y día de la semana" width="100%"></td>
+    <td width="50%"><img src="assets/cards/langs.svg?v=2" alt="Lenguajes más usados: JavaScript, Python, Rust, C++ y otros" width="100%"></td>
+    <td width="50%"><img src="assets/cards/punchcard.svg?v=2" alt="Ritmo de trabajo: commits por hora y día de la semana" width="100%"></td>
   </tr>
 </table>
 

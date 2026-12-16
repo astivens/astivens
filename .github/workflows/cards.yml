@@ -76,7 +76,14 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add assets/cards
-          git diff --cached --quiet || git commit -m "chore: refresh profile cards [skip ci]"
+          if ! git diff --cached --quiet; then
+            # Bump the ?v= cache-buster so GitHub's image proxy (camo) serves the new file.
+            # Without this the URL stays the same and visitors keep the cached old image.
+            V=$(( $(grep -oE 'cards/[a-z]+\.svg\?v=[0-9]+' README.md | head -1 | grep -oE '[0-9]+$' || echo 0) + 1 ))
+            sed -i -E "s|(cards/[a-z]+\.svg)\?v=[0-9]+|\1?v=$V|g" README.md
+            git add README.md
+            git commit -m "chore: refresh profile cards [skip ci]"
+          fi
           for i in 1 2 3 4 5; do
             git pull --rebase origin main --autostash || true
             if git push; then
