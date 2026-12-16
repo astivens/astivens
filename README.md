@@ -66,36 +66,18 @@ Trino · PostgreSQL · MySQL · SQL Server · Docker
 
 [astivens/TLLBDA](https://github.com/astivens/TLLBDA)
 
-### TempoSage — productividad con IA en móvil
-
-Gestión de hábitos y calendario con recomendaciones personalizadas de bloques de tiempo. Cada cambio pasa por análisis de calidad de código y cobertura de pruebas automatizadas.
-
-Dart · Flutter · SonarQube · CI/CD
-
-[![build](https://github.com/astivens/TempoSageMovil/actions/workflows/build.yml/badge.svg)](https://github.com/astivens/TempoSageMovil/actions/workflows/build.yml)
-
-[astivens/TempoSageMovil](https://github.com/astivens/TempoSageMovil)
-
-### SmartComedor — gestión de servicio de comedor universitario
-
-Registro de estudiantes, control de pagos, supervisión de almuerzos y administración del servicio. Frontend y backend separados, autenticación con tokens de acceso y refresco, perfiles de despliegue diferenciados para desarrollo y producción.
-
-React · TypeScript · Node.js · Express · PostgreSQL · JWT · Docker
-
-[astivens/SmartDinningRoom](https://github.com/astivens/SmartDinningRoom)
-
 ---
 
 ## Stack
 
 ```
-Rust · C++ · TypeScript · Python · Dart · SQL · Bash
+Rust · C++ · TypeScript · Python · SQL · Bash
 
 Linux · Docker · Ansible · Open vSwitch · Mininet · OpenFlow
 
 PostgreSQL · MySQL · MongoDB · SQLite · Trino · Redis
 
-GitHub Actions · SonarQube · CMake · OpenGL · Railway
+GitHub Actions · CMake · OpenGL · Railway
 ```
 
 ## Contact
