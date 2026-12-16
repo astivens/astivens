@@ -24,7 +24,20 @@ SmartDinningRoom (JS/TS), MiniClassBDF (Trino/PostgreSQL/MySQL/MongoDB),
 RedRBF (Python ML), Garzon (HTML), AnalisisNBA (Python/Streamlit/ML),
 Simulador-de-creaci-n-de-galaxias (C++/OpenGL/ComputeShaders)
 
-## Widgets y badges
+## Profile card (readmefetch) — IMPLEMENTADO
+- Herramienta: aurelioochoa/readmefetch v0.2.0 (MIT), instalada via uv en venv
+- Config: readmefetch.toml (dark) + readmefetch-light.toml (light)
+- Output: readmefetch.svg + readmefetch-light.svg, ambos AUTOHOSPEDADOS en el repo
+- Badges propios: assets/badges/github.svg, assets/badges/email.svg
+- Workflow: .github/workflows/readmefetch.yml — cron diario 06:17 UTC, contents:write
+- Verificado: run en CI = success, bot commiteo el refresh (539d812)
+- Iconos: solo usar los que existen en `readmefetch icons <nombre>`. NO existen:
+  building_construction, plunger, satellite, package_manager, octocat. Usar en su lugar:
+  briefcase, plug, globe, database, gear, package, mark-github, cpu, tools
+- Los valores de `readmefetch init` son SUPUESTOS (Go, neovim, Host: Earth).
+  Siempre reescribir la config con datos reales.
+
+## Widgets y badges (historico)
 - Stats card: https://github-readme-stats-extended.vercel.app/api?username=astivens
 - Top langs: .../api/top-langs?username=astivens&layout=compact
   (NO usar anuraghazra/github-readme-stats: esta abandonado, el propio README
@@ -60,7 +73,13 @@ Simulador-de-creaci-n-de-galaxias (C++/OpenGL/ComputeShaders)
     viejo. Verificar con `gh api user` (autenticado) o cache-buster.
 12. PATCH /user con -f falla al parsear cuando el valor trae caracteres especiales
     (em dash, etc). Usar --input archivo JSON.
-13. El usuario es INGENIERO DE SISTEMAS, no de software. El posicionamiento del
+13. El usuario es INGENIERO DE SISTEMAS, no de software.
+14. NO usar anuraghazra/github-readme-stats: esta abandonado (su propio README lo
+    avisa). Usar stats-organization/github-stats-extended.
+15. readmefetch SVG embebido via <img> SI reproduce animaciones CSS en GitHub.
+    El <desc> del SVG lleva el texto real accesible (buena practice SEO/accesibilidad).
+16. La regla del post de r/github que si se aplica: alojar los SVG en el propio
+    repo (no depender de servicios de terceros que se caen). El posicionamiento del
     perfil debe ser: redes, automatizacion de infraestructura, integracion de
     sistemas heterogenos. El software es el medio, no el fin.
 
