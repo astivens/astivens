@@ -61,7 +61,7 @@ jobs:
           mkdir -p "$OUT"
           curl -sf "$BASE/profile-card?username=astivens&theme=auto&card_style=elevated&avatar=true&shape=rounded&bio_lines=3&languages=true&details=false&links=false&chips=false&grade=false&stats=contributions,commits,prs,repos,followers&layout=wide" -o "$OUT/profile.svg"
           curl -sf "$BASE/languages?username=astivens&theme=auto&layout=donut&langs_count=6&other=true&legend=true&percentages=true" -o "$OUT/langs.svg"
-          curl -sf "$BASE/punchcard?username=astivens&theme=auto&week_start=monday&hours=24h&legend=true" -o "$OUT/punchcard.svg"
+          curl -sf "$BASE/punchcard?username=astivens&theme=auto&shape=heat&week_start=mon&hours=12h&highlight=true&legend=true" -o "$OUT/punchcard.svg"
           # Guard against empty or broken renders
           for f in "$OUT"/*.svg; do
             if [ ! -s "$f" ] || ! grep -q "<svg" "$f"; then
