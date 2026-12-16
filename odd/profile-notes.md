@@ -42,6 +42,23 @@ Simulador-de-creaci-n-de-galaxias (C++/OpenGL/ComputeShaders)
 - Los valores de `readmefetch init` son SUPUESTOS (Go, neovim, Host: Earth).
   Siempre reescribir la config con datos reales.
 
+## Profile cards (Github-Studio) — IMPLEMENTADO
+- Fuente: SylvenOS/Github-Studio (MIT), clonado y corrido en CI con wrangler dev.
+  El repo tiene 36 cards y 9 estilos de perfil (terminal/ide/editorial/dashboard/
+  blueprint/retro/minimal/glass/poster).
+- Cards usadas en assets/cards/: profile.svg, langs.svg, skyline.svg, punchcard.svg
+- Tema: theme=auto -> un SOLO svg con prefers-color-scheme, se adapta al visitante.
+- Params: profile-card(layout=wide,grade=false,details=false,links=false,chips=false,
+  stats=contributions,commits,prs,repos,followers), languages(layout=donut,other=true),
+  skyline(height=70,cell=11), punchcard(week_start=monday,hours=24h)
+- Workflow: .github/workflows/cards.yml, cron 06:23 UTC, corre el server y commitea.
+- INSTALAR CON PNPM, no npm: npm falla con "Cannot read properties of null
+  (reading 'edgesOut')" por el pnpm-workspace.yaml. Usar `pnpm install` + `pnpm exec wrangler`.
+- OJO: el endpoint /api/profile?design=X NO funciona (devuelve siempre lo mismo,
+  sin datos). Usar las cards individuales /api/<card>.
+- El parametro `theme` acepta `auto`; con `theme=dark` y `theme=light` genera el MISMO
+  archivo (no hay dark/light por param). `auto` es la unica forma de adaptar.
+
 ## Widgets y badges (historico)
 - Stats card: https://github-readme-stats-extended.vercel.app/api?username=astivens
 - Top langs: .../api/top-langs?username=astivens&layout=compact
@@ -84,7 +101,11 @@ Simulador-de-creaci-n-de-galaxias (C++/OpenGL/ComputeShaders)
 15. readmefetch SVG embebido via <img> SI reproduce animaciones CSS en GitHub.
     El <desc> del SVG lleva el texto real accesible (buena practice SEO/accesibilidad).
 16. La regla del post de r/github que si se aplica: alojar los SVG en el propio
-    repo (no depender de servicios de terceros que se caen). El posicionamiento del
+    repo (no depender de servicios de terceros que se caen).
+17. mikhailkhorokhorin/profile-graphics NO EXISTE (404 en API y web). El sitio
+    profilegraphics.info sirve docs pero el repo no es accesible. No usarlo.
+18. GitHub renderiza <table> con <td> e <img> lado a lado. Es la unica forma
+    reliable de poner dos SVG en una fila en un README. El posicionamiento del
     perfil debe ser: redes, automatizacion de infraestructura, integracion de
     sistemas heterogenos. El software es el medio, no el fin.
 
