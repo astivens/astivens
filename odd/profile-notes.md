@@ -31,6 +31,11 @@ Simulador-de-creaci-n-de-galaxias (C++/OpenGL/ComputeShaders)
 - Badges propios: assets/badges/github.svg, assets/badges/email.svg
 - Workflow: .github/workflows/readmefetch.yml — cron diario 06:17 UTC, contents:write
 - Verificado: run en CI = success, bot commiteo el refresh (539d812)
+- Concurrencia: dos runs simultaneos provocaban race en el push de refs.
+  Fix: retry con backoff (5 intentos) + `git pull --rebase --autostash`.
+  Verificado con 2 runs simultaneos = ambos success.
+  Ojo: al trabajar local con este repo, el bot commitea en origin/main.
+  Usar `git pull --rebase origin main --autostash` antes de pushear.
 - Iconos: solo usar los que existen en `readmefetch icons <nombre>`. NO existen:
   building_construction, plunger, satellite, package_manager, octocat. Usar en su lugar:
   briefcase, plug, globe, database, gear, package, mark-github, cpu, tools
