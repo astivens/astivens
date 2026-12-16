@@ -21,16 +21,21 @@ jobs:
         with:
           node-version: "22"
 
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
       - name: Clone Github-Studio
         run: |
           git clone --depth 1 https://github.com/SylvenOS/Github-Studio.git /tmp/gstudio
           cd /tmp/gstudio
-          npm install --no-audit --no-fund
+          pnpm install --no-frozen-lockfile --prefer-offline
 
       - name: Start local server
         run: |
           cd /tmp/gstudio
-          nohup npx wrangler dev --port 8799 --local > /tmp/gstudio.log 2>&1 &
+          nohup pnpm exec wrangler dev --port 8799 --local > /tmp/gstudio.log 2>&1 &
           for i in $(seq 1 60); do
             if curl -sf http://127.0.0.1:8799/api/health > /dev/null; then
               echo "server ready"
@@ -51,6 +56,13 @@ jobs:
           curl -sf "$BASE/languages?username=astivens&theme=auto&layout=donut&langs_count=6&other=true&legend=true&percentages=true" -o "$OUT/langs.svg"
           curl -sf "$BASE/skyline?username=astivens&theme=auto&stats=true&height=70&cell=11" -o "$OUT/skyline.svg"
           curl -sf "$BASE/punchcard?username=astivens&theme=auto&week_start=monday&hours=24h&legend=true" -o "$OUT/punchcard.svg"
+          # Guard against empty or broken renders
+          for f in "$OUT"/*.svg; do
+            if [ ! -s "$f" ] || ! grep -q "<svg" "$f"; then
+              echo "::error::bad render: $f"
+              exit 1
+            fi
+          done
           ls -la "$OUT"
 
       - name: Commit if changed
