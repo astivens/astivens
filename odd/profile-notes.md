@@ -66,6 +66,16 @@ Simulador-de-creaci-n-de-galaxias (C++/OpenGL/ComputeShaders)
 - El skyline 3D se elimino: no comunicaba nada sobre el trabajo. El punch card
   si (ritmo horario real).
 
+## Cards que SÍ van y cards que NO (decisión del usuario)
+- profile-card: ELIMINADA. Redundante con el sidebar de GitHub (nombre, bio,
+  repos, followers) y su barra de languages duplicaba el donut.
+- punchcard: ELIMINADA. El usuario la considero redundante.
+- languages (donut): SE QUEDA. No esta en el sidebar.
+- impact: SE QUEDA. Aporta 82-90% PR merge rate, PR reviews, discussion answers
+  y contribuciones a repos de terceros (Dalan3010/ParcialP3, 7 commits).
+  Es la unica card que muestra colaboracion con otros, no solo proyectos propios.
+- El terminal readmefetch NO es redundante: el sidebar no muestra rol, foco ni stack.
+
 ## Profile cards (Github-Studio) — IMPLEMENTADO
 - Fuente: SylvenOS/Github-Studio (MIT), clonado y corrido en CI con wrangler dev.
   El repo tiene 36 cards y 9 estilos de perfil (terminal/ide/editorial/dashboard/
