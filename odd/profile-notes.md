@@ -51,6 +51,13 @@ Simulador-de-creaci-n-de-galaxias (C++/OpenGL/ComputeShaders)
 - Por eso los archivos se llaman profile-v6.svg, langs-v6.svg, punchcard-v6.svg.
 - El HTML de la pagina se cachea tambien: usar cache-buster al verificar.
 - Con el versionado no hace falta hard refresh: la URL es nueva, no hay cache previo.
+- GOTCHA CRITICO: el sed de versionado debe ser IDEMPOTENTE. La primera regex
+  (assets/cards/(profile|langs|punchcard)(\.svg\?v=[0-9]+)?) solo matcheaba el
+  nombre plano o con ?v=, asi que al segundo run NO matcheaba el archivo ya
+  versionado y le pegaba otro sufijo encima: profile-v6.svg-v5.svg-v4.svg.
+  Patron correcto: assets/cards/(profile|langs|punchcard)[^"']*\.svg
+  (matchea cualquier version y reemplaza todo el sufijo).
+  SIEMPRE probar con dos pasadas antes de commitear el workflow.
 
 ## Selected work — TABLA (no cards)
 - Tabla Markdown: Proyecto | Qué hace | Stack. 6 proyectos, una linea cada uno.
