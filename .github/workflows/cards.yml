@@ -33,11 +33,18 @@ jobs:
           pnpm install --no-frozen-lockfile --prefer-offline
 
       - name: Configure token
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           # The server needs a token to use GraphQL: real totals and no rate limit.
-          # A classic token with no scopes is enough for public data.
-          echo "GITHUB_TOKEN=${GITHUB_TOKEN}" > /tmp/gstudio/.dev.vars
+          # Without it the impact card renders with empty values and zeros.
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::error::secrets.GITHUB_TOKEN is empty"
+            exit 1
+          fi
+          echo "GITHUB_TOKEN=$GH_TOKEN" > /tmp/gstudio/.dev.vars
           chmod 600 /tmp/gstudio/.dev.vars
+          echo "token configured (${#GH_TOKEN} chars)"
 
       - name: Start local server
         run: |
