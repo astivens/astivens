@@ -27,6 +27,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # snk writes the SVGs read-only; git pull cannot unlink them without this
+          chmod -R u+w dist/ 2>/dev/null || true
           git add dist/*.svg
           if git diff --cached --quiet; then
             echo "snake output unchanged"
@@ -34,6 +36,7 @@ jobs:
             git commit -m "chore: refresh contribution snake [skip ci]"
           fi
           for i in 1 2 3 4 5; do
+            chmod -R u+w dist/ 2>/dev/null || true
             git pull --rebase origin main --autostash || true
             if git push; then
               echo "pushed on attempt $i"
