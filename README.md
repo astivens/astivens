@@ -32,8 +32,9 @@ ENVIRONMENT
        TOOLS     GitHub Actions · CMake · OpenGL · Railway
 
 ACTIVITY
-       COMMITS   503 en el último año
-       PRS       44 mergeados
+       COMMITS   508 en el último año
+       PRS       50 abiertos · 44 mergeados
+       REPOS     31 en total (10 públicos · 21 privados)
        MERGE     90% de PRs de terceros aceptados
 ```
 
