@@ -19,6 +19,22 @@ Lo que más me interesa es el punto donde el problema deja de ser "escribir cód
 - Integración de datos heterogéneos — Trino sobre PostgreSQL, MySQL y MongoDB
 - Sistemas de alto rendimiento — Rust, C++, OpenGL, GPU compute
 
+---
+
+<img src="assets/cards/profile.svg" alt="Perfil de Anuar Sierra: nombre, bio, contributions, commits, pull requests, repos y lenguajes más usados" width="100%">
+
+<table>
+  <tr>
+    <td width="50%"><img src="assets/cards/langs.svg" alt="Lenguajes más usados: JavaScript, Python, Rust, C++ y otros" width="100%"></td>
+    <td width="50%"><img src="assets/cards/skyline.svg" alt="Skyline 3D de contribuciones por día" width="100%"></td>
+  </tr>
+  <tr>
+    <td colspan="2"><img src="assets/cards/punchcard.svg" alt="Ritmo de trabajo: commits por hora y día de la semana" width="100%"></td>
+  </tr>
+</table>
+
+---
+
 ## Selected work
 
 ### GitTeam — gestor de tickets local-first
@@ -77,13 +93,13 @@ Trino · PostgreSQL · MySQL · SQL Server · Docker
 ## Stack
 
 ```
-Rust · C++ · TypeScript · Python · SQL · Bash
+Lenguajes    Rust · C++ · TypeScript · Python · SQL · Bash
 
-Linux · Docker · Ansible · Open vSwitch · Mininet · OpenFlow
+Sistemas     Linux · Docker · Ansible · Open vSwitch · Mininet · OpenFlow
 
-PostgreSQL · MySQL · MongoDB · SQLite · Trino · Redis
+Datos        PostgreSQL · MySQL · MongoDB · SQLite · Trino · Redis
 
-GitHub Actions · CMake · OpenGL · Railway
+Plataformas  GitHub Actions · CMake · OpenGL · Railway
 ```
 
 ## Contact

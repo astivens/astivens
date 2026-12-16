@@ -1,0 +1,72 @@
+name: Generate profile cards
+
+on:
+  schedule:
+    - cron: "23 6 * * *"   # ~06:23 UTC daily
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/cards.yml
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Clone Github-Studio
+        run: |
+          git clone --depth 1 https://github.com/SylvenOS/Github-Studio.git /tmp/gstudio
+          cd /tmp/gstudio
+          npm install --no-audit --no-fund
+
+      - name: Start local server
+        run: |
+          cd /tmp/gstudio
+          nohup npx wrangler dev --port 8799 --local > /tmp/gstudio.log 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -sf http://127.0.0.1:8799/api/health > /dev/null; then
+              echo "server ready"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "server did not start"
+          tail -30 /tmp/gstudio.log
+          exit 1
+
+      - name: Render cards
+        run: |
+          BASE="http://127.0.0.1:8799/api"
+          OUT="assets/cards"
+          mkdir -p "$OUT"
+          curl -sf "$BASE/profile-card?username=astivens&theme=auto&avatar=true&shape=rounded&bio_lines=3&languages=true&details=false&links=false&chips=false&grade=false&stats=contributions,commits,prs,repos,followers&layout=wide" -o "$OUT/profile.svg"
+          curl -sf "$BASE/languages?username=astivens&theme=auto&layout=donut&langs_count=6&other=true&legend=true&percentages=true" -o "$OUT/langs.svg"
+          curl -sf "$BASE/skyline?username=astivens&theme=auto&stats=true&height=70&cell=11" -o "$OUT/skyline.svg"
+          curl -sf "$BASE/punchcard?username=astivens&theme=auto&week_start=monday&hours=24h&legend=true" -o "$OUT/punchcard.svg"
+          ls -la "$OUT"
+
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/cards
+          git diff --cached --quiet || git commit -m "chore: refresh profile cards [skip ci]"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin main --autostash || true
+            if git push; then
+              echo "pushed on attempt $i"
+              exit 0
+            fi
+            echo "push attempt $i failed, retrying in 10s"
+            sleep 10
+          done
+          echo "::warning::could not push after 5 attempts"
+          exit 0
