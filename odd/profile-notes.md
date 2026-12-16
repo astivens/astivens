@@ -7,7 +7,7 @@ Personalizar el perfil publico de GitHub de `astivens` (Anuar Sierra).
 
 ## Perfil de usuario
 - name: Anuar Sierra
-- bio: Ingeniero de software. Construyo sistemas completos — Rust, TypeScript, Python, Dart. Arquitectura hexagonal, Docker y CI.
+- bio (149/160 chars): Ingeniero de sistemas. Redes, automatización de infraestructura e integración de sistemas heterogéneos. Rust, C++, TypeScript, Python, Linux, Docker.
 - company / location / blog / twitter: vacios (a proposito, perfil minimalista)
 
 ## Repo de perfil
@@ -15,13 +15,25 @@ Personalizar el perfil publico de GitHub de `astivens` (Anuar Sierra).
 - README minimalista: 93 lineas, 3928 bytes, solo Markdown (sin HTML, sin badges)
 - Commits con email real: anuar.sierra.dev@gmail.com
 
-## Repos destacados (featured)
-- TLLBDA, TempoSageMovil, GitTeamII, MiniClassBDF
+## Repos destacados (featured) — 6
+- Simulador-de-creaci-n-de-galaxias, AnalisisNBA, TLLBDA, TempoSageMovil, GitTeamII, MiniClassBDF
 
-## Repos publicos con descripcion + topics
+## Repos publicos con descripcion + topics (10 repos publicos)
 GitTeamII (Rust), TempoSageMovil (Dart/Flutter), TLLBDA (SQL/Trino/Docker),
 SmartDinningRoom (JS/TS), MiniClassBDF (Trino/PostgreSQL/MySQL/MongoDB),
-RedRBF (Python ML), Garzon (HTML)
+RedRBF (Python ML), Garzon (HTML), AnalisisNBA (Python/Streamlit/ML),
+Simulador-de-creaci-n-de-galaxias (C++/OpenGL/ComputeShaders)
+
+## Widgets y badges
+- Stats card: https://github-readme-stats-extended.vercel.app/api?username=astivens
+- Top langs: .../api/top-langs?username=astivens&layout=compact
+  (NO usar anuraghazra/github-readme-stats: esta abandonado, el propio README
+  avisa usar el fork stats-organization/github-stats-extended)
+- Badges de stack: shields.io flat-square
+- Badges de CI: solo donde hay workflow real
+  (GitTeamII: ci.yml + 2 releases; TempoSageMovil: build.yml + sonarqube.yml;
+   SmartDinningRoom: workflow DISABLED por inactividad)
+- Ningun repo de proyecto tiene licencia (solo el de perfil tiene MIT)
 
 ## Lecciones (importantes para repetir)
 1. Los repos Royero-Labs (LIMS), Taller_Edgardo (Motolibro) y AnalisisNBA son PRIVADOS.
@@ -42,6 +54,15 @@ RedRBF (Python ML), Garzon (HTML)
    "Authenticate Git with your GitHub credentials?" (Y/n), despues da el device code.
    Sin TTY se cuelga en ese prompt y nunca llega a autorizar.
 8. Para editar nombre/bio hay una via sin tokens: Settings -> Profile en el navegador.
+9. El bio de GitHub tiene limite DURO de 160 caracteres (422 Validation Failed).
+10. `gh repo edit --visibility public` requiere --accept-visibility-change-consequences.
+11. El endpoint publico GET /users/{u} cachea: tras un PATCH puede devolver el valor
+    viejo. Verificar con `gh api user` (autenticado) o cache-buster.
+12. PATCH /user con -f falla al parsear cuando el valor trae caracteres especiales
+    (em dash, etc). Usar --input archivo JSON.
+13. El usuario es INGENIERO DE SISTEMAS, no de software. El posicionamiento del
+    perfil debe ser: redes, automatizacion de infraestructura, integracion de
+    sistemas heterogenos. El software es el medio, no el fin.
 
 ## Verificacion ejecutada (endpoint publico, sin token)
 - name y bio presentes
