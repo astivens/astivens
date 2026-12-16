@@ -76,6 +76,17 @@ Simulador-de-creaci-n-de-galaxias (C++/OpenGL/ComputeShaders)
   Es la unica card que muestra colaboracion con otros, no solo proyectos propios.
 - El terminal readmefetch NO es redundante: el sidebar no muestra rol, foco ni stack.
 
+## Layout de las cards — tamaño visual
+- Una card se ve PEQUEÑA si su SVG tiene mucho espacio en blanco horizontal.
+  GitHub la escala al 100% de la celda, pero el contenido no crece con el canvas.
+- MEDIDO: languages layout=donut -> circulo de x=40 a x=140 en un canvas de 440.
+  Solo usaba 100 de 440px de ancho -> se ve diminuta al lado de otra card.
+- SOLUCION: layout=chips -> 440x180, usa de x=25 a x=415. Llena el ancho.
+- Layouts disponibles en languages: bar, donut, donut-compact, pie, bars, chips, treemap.
+  treemap devuelve "Something went wrong" (fallo).
+- Ratios: chips 2.44 (plano) vs impact 1.90 (mas alto). En celdas 50/50 el
+  impact queda visualmente mas alto que el chips.
+
 ## Profile cards (Github-Studio) — IMPLEMENTADO
 - Fuente: SylvenOS/Github-Studio (MIT), clonado y corrido en CI con wrangler dev.
   El repo tiene 36 cards y 9 estilos de perfil (terminal/ide/editorial/dashboard/
