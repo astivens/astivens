@@ -42,6 +42,16 @@ Simulador-de-creaci-n-de-galaxias (C++/OpenGL/ComputeShaders)
 - Los valores de `readmefetch init` son SUPUESTOS (Go, neovim, Host: Earth).
   Siempre reescribir la config con datos reales.
 
+## CACHE DE IMAGENES EN GITHUB — IMPORTA
+- GitHub sirve las imagenes del README via su proxy (camo), que cachea por URL.
+- Un `?v=N` en el src NO alcanza: en la redireccion de /raw/ a
+  raw.githubusercontent.com el query param SE PIERDE. Verificado con curl -I.
+- La unica forma fiable de forzar imagen nueva es VERSIONAR EL NOMBRE DEL ARCHIVO:
+  assets/cards/punchcard-v6.svg. El workflow bumpea la version y actualiza el README.
+- Por eso los archivos se llaman profile-v6.svg, langs-v6.svg, punchcard-v6.svg.
+- El HTML de la pagina se cachea tambien: usar cache-buster al verificar.
+- Con el versionado no hace falta hard refresh: la URL es nueva, no hay cache previo.
+
 ## Selected work — TABLA (no cards)
 - Tabla Markdown: Proyecto | Qué hace | Stack. 6 proyectos, una linea cada uno.
 - Se descarto la card 'top-repos' de Github-Studio: corta las descripciones y
