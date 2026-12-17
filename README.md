@@ -35,7 +35,6 @@ ACTIVITY
        COMMITS   508 en el último año
        PRS       50 abiertos · 44 mergeados
        REPOS     31 en total (10 públicos · 21 privados)
-       MERGE     90% de PRs de terceros aceptados
 ```
 
 ```
@@ -73,10 +72,6 @@ Red de funciones de base radial para clasificación: carga de datos, entrenamien
 **[TLLBDA](https://github.com/astivens/TLLBDA)** `Trino · PostgreSQL · MySQL · SQL Server`
 
 Cuatro talleres de BDD listos en Docker: Trino federado, particionamiento, indexación sobre 1M de registros y replicación master-slave con GTID.
-
-$ cat ~/.contribuciones
-
-También trabajo con código de terceros: [KomCB/NoName](https://github.com/KomCB/NoName), [KomCB/HackatonMacondoLab](https://github.com/KomCB/HackatonMacondoLab), [Dalan3010/ParcialP3](https://github.com/Dalan3010/ParcialP3), [AmbUxx/ideal-octo-meme](https://github.com/AmbUxx/ideal-octo-meme).
 
 ```
 ┌─[ ~/contributions ]──────────────────────────────────────────────────────┐

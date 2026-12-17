@@ -63,7 +63,6 @@ query { user(login:"astivens") {
   }
   pullRequests(first:100, states:MERGED) { totalCount }
   followers { totalCount }
-  repositoriesContributedTo(first:50, contributionTypes:[COMMIT]) { totalCount }
 } }
 """
 
@@ -121,10 +120,9 @@ def main():
     commits = cc["totalCommitContributions"]
     prs = cc["totalPullRequestContributions"]
     prs_merged = user["pullRequests"]["totalCount"]
-    issues = cc["totalIssueContributions"]
-    external = user["repositoriesContributedTo"]["totalCount"]
     total_repos = repos["totalCount"]
 
+    langs_all = {r["primaryLanguage"]["name"] for r in nodes if r["primaryLanguage"]}
     langs = fetch_languages()
     top = sorted(langs.items(), key=lambda kv: -kv[1])[:7]
 
@@ -155,7 +153,7 @@ def main():
         ("PRS", str(prs), BLUE),
         ("MERGED", str(prs_merged), CYAN),
         ("REPOS", str(total_repos), AMBER),
-        ("EXTERNAL", str(external), PURPLE),
+        ("LANGS", str(len(langs_all)), PURPLE),
     ]
     tw = (W - PAD * 2 - 4 * len(tiles)) // len(tiles)
     for i, (label, val, col) in enumerate(tiles):
