@@ -66,6 +66,16 @@ Simulador-de-creaci-n-de-galaxias (C++/OpenGL/ComputeShaders)
 - El skyline 3D se elimino: no comunicaba nada sobre el trabajo. El punch card
   si (ritmo horario real).
 
+## NO ENLAZAR REPOS DE TERCEROS
+- El usuario pidió eliminar la seccion "$ cat ~/.contribuciones" con los repos
+  de terceros (KomCB/*, Dalan3010/ParcialP3, AmbUxx/*). Motivo: enlazar coursework
+  o labs ajenos vincula el perfil a proyectos que no son suyos.
+- Se elimino tambien el tile EXTERNAL de la telemetry y la linea MERGE de la
+  man-page (merge rate de PRs de terceros).
+- El tile EXTERNAL se reemplazo por LANGS (12 lenguajes distintos en tus repos).
+- La GraphQL query del script ya no pide repositoriesContributedTo.
+- Regla: las stats muestran volumen de trabajo propio, no nombres de terceros.
+
 ## STATS: INCLUYEN PUBLICOS Y PRIVADOS
 - Github-Studio tiene privacy:PUBLIC hardcodeado en REPO_ARGS. No hay parametro
   para incluir privados. count_private esta en la lista IGNORED.
