@@ -9,7 +9,7 @@
 <text x="440.0" y="22" class="muted" font-size="12" font-family="ui-monospace,Menlo,Consolas,monospace" text-anchor="middle" font-weight="600">anuar@github ~ telemetry</text>
 <rect x="14" y="40" width="166" height="52" rx="3" class="panel" stroke="var(--border)"/>
 <text x="97.0" y="60" class="muted" font-size="10" font-family="ui-monospace,Menlo,monospace" text-anchor="middle">COMMITS</text>
-<text x="97.0" y="82" fill="#3fb950" font-size="22" font-family="ui-monospace,Menlo,monospace" text-anchor="middle" font-weight="700">512</text>
+<text x="97.0" y="82" fill="#3fb950" font-size="22" font-family="ui-monospace,Menlo,monospace" text-anchor="middle" font-weight="700">514</text>
 <rect x="184" y="40" width="166" height="52" rx="3" class="panel" stroke="var(--border)"/>
 <text x="267.0" y="60" class="muted" font-size="10" font-family="ui-monospace,Menlo,monospace" text-anchor="middle">PRS</text>
 <text x="267.0" y="82" fill="#58a6ff" font-size="22" font-family="ui-monospace,Menlo,monospace" text-anchor="middle" font-weight="700">50</text>
@@ -36,22 +36,22 @@
 <line x1="14" y1="182" x2="866" y2="182" stroke="var(--border)"/>
 <text x="14" y="202" class="fg" font-size="12" font-family="ui-monospace,Menlo,monospace">Dart</text>
 <text x="146" y="202" fill="#00B4AB" font-size="12" font-family="ui-monospace,Menlo,monospace">████████████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░</text>
-<text x="538" y="202" fill="#00B4AB" font-size="12" font-family="ui-monospace,Menlo,monospace" font-weight="700">34.7%</text>
+<text x="538" y="202" fill="#00B4AB" font-size="12" font-family="ui-monospace,Menlo,monospace" font-weight="700">34.6%</text>
 <text x="14" y="223" class="fg" font-size="12" font-family="ui-monospace,Menlo,monospace">JavaScript</text>
 <text x="146" y="223" fill="#f1e05a" font-size="12" font-family="ui-monospace,Menlo,monospace">██████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░</text>
-<text x="538" y="223" fill="#f1e05a" font-size="12" font-family="ui-monospace,Menlo,monospace" font-weight="700">13.8%</text>
+<text x="538" y="223" fill="#f1e05a" font-size="12" font-family="ui-monospace,Menlo,monospace" font-weight="700">13.7%</text>
 <text x="14" y="244" class="fg" font-size="12" font-family="ui-monospace,Menlo,monospace">TypeScript</text>
 <text x="146" y="244" fill="#3178c6" font-size="12" font-family="ui-monospace,Menlo,monospace">██████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░</text>
-<text x="538" y="244" fill="#3178c6" font-size="12" font-family="ui-monospace,Menlo,monospace" font-weight="700">12.7%</text>
+<text x="538" y="244" fill="#3178c6" font-size="12" font-family="ui-monospace,Menlo,monospace" font-weight="700">12.6%</text>
 <text x="14" y="265" class="fg" font-size="12" font-family="ui-monospace,Menlo,monospace">C++</text>
 <text x="146" y="265" fill="#f34b7d" font-size="12" font-family="ui-monospace,Menlo,monospace">█████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░</text>
 <text x="538" y="265" fill="#f34b7d" font-size="12" font-family="ui-monospace,Menlo,monospace" font-weight="700">11.7%</text>
 <text x="14" y="286" class="fg" font-size="12" font-family="ui-monospace,Menlo,monospace">Python</text>
 <text x="146" y="286" fill="#3572A5" font-size="12" font-family="ui-monospace,Menlo,monospace">████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░</text>
-<text x="538" y="286" fill="#3572A5" font-size="12" font-family="ui-monospace,Menlo,monospace" font-weight="700">9.6%</text>
+<text x="538" y="286" fill="#3572A5" font-size="12" font-family="ui-monospace,Menlo,monospace" font-weight="700">9.5%</text>
 <text x="14" y="307" class="fg" font-size="12" font-family="ui-monospace,Menlo,monospace">HTML</text>
 <text x="146" y="307" fill="#e34c26" font-size="12" font-family="ui-monospace,Menlo,monospace">███░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░</text>
-<text x="538" y="307" fill="#e34c26" font-size="12" font-family="ui-monospace,Menlo,monospace" font-weight="700">5.9%</text>
+<text x="538" y="307" fill="#e34c26" font-size="12" font-family="ui-monospace,Menlo,monospace" font-weight="700">6.4%</text>
 <text x="14" y="328" class="fg" font-size="12" font-family="ui-monospace,Menlo,monospace">Rust</text>
 <text x="146" y="328" fill="#dea584" font-size="12" font-family="ui-monospace,Menlo,monospace">██░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░</text>
 <text x="538" y="328" fill="#dea584" font-size="12" font-family="ui-monospace,Menlo,monospace" font-weight="700">4.0%</text>
